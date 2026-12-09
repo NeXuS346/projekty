@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domowa apteczka</title>
+</head>
+<body>
+  <h1>Domowa apteczka</h1>
+
+  <form id="lekForm">
+    <label for="nazwaInput">Nazwa leku:</label>
+    <input type="text" id="nazwaInput">
+
+    <label for="iloscInput">Ilość:</label>
+    <input type="number" id="iloscInput" min="1">
+
+    <label for="dataInput">Ważny do:</label>
+    <input type="date" id="dataInput">
+
+    <button type="button" id="dodajButton">Dodaj</button>
+  </form>
+
+  <div id="listaLekow"></div>
+
+  <script src="./public/main.js"></script>
+</body>
+</html>
