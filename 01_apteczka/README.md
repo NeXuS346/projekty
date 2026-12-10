@@ -1,5 +1,15 @@
-Opis: Etap drugi projektu apteczka.
+## Domowa apteczka
 
-deklaruje etap 4??? bo do tego etapu zamierzam to zrobic
+## Opis
+Aplikacja webowa w TypeScript i Bootstrap do zarzadzania domowa apteczka. (dodawanie lekow, sprawdzanie dat itd.)
 
-uruchomienie?? no skompilowac typescripta i odpalic index.html w przegladarce jesli o to chodzi
+## Deklarowana ocena
+to teraz to etap 3, robie do 4
+
+
+## Uruchomienie
+skompiluj kod i wlacz index.html
+
+## Źródła
+szablony: https://getbootstrap.com/docs/5.3/components/card/
+dokumentacja date: https://www.w3schools.com/js/js_dates.asp
