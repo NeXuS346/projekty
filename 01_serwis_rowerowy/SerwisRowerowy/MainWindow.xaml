@@ -1,7 +1,7 @@
 ﻿<Window x:Class="SerwisRowerowy.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Serwis Rowerowy" Height="400" Width="700">
+        Title="Serwis Rowerowy" Height="420" Width="820">
 
     <Grid Margin="10">
         <Grid.ColumnDefinitions>
@@ -9,6 +9,7 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
+        <!-- formularz przyjecia zlecenia -->
         <StackPanel Grid.Column="0" Margin="0,0,15,0">
             <TextBlock Text="Klient:" />
             <TextBox x:Name="txtKlient" Margin="0,2,0,8" />
@@ -22,9 +23,24 @@
             <TextBlock Text="Opis usterki:" />
             <TextBox x:Name="txtOpis" Height="60" Margin="0,2,0,12" TextWrapping="Wrap" />
 
-            <Button x:Name="btnPrzyjmij" Content="Przyjmij" Height="30" Click="btnPrzyjmij_Click" />
+            <Button x:Name="btnPrzyjmij" Content="Przyjmij" Height="30" Click="btnPrzyjmij_Click" Margin="0,0,0,8" />
+            <Button x:Name="btnUsun" Content="Usuń zaznaczone" Height="30" Click="btnUsun_Click" />
         </StackPanel>
 
-        <ListBox x:Name="lstZlecenia" Grid.Column="1" />
+        <!-- lista zlecen -->
+        <DataGrid x:Name="dgZlecenia"
+                  Grid.Column="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nr" Binding="{Binding Numer}" Width="50" />
+                <DataGridTextColumn Header="Klient" Binding="{Binding Klient}" Width="140" />
+                <DataGridTextColumn Header="Telefon" Binding="{Binding Telefon}" Width="110" />
+                <DataGridTextColumn Header="Rower" Binding="{Binding Rower}" Width="130" />
+                <DataGridTextColumn Header="Opis" Binding="{Binding Opis}" Width="*" />
+                <DataGridTextColumn Header="Data przyjęcia" Binding="{Binding DataPrzyjecia, StringFormat=dd.MM.yyyy HH:mm}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </Window>

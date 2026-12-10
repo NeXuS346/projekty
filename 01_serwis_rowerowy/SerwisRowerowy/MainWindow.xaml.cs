@@ -1,34 +1,56 @@
-﻿using System.Text;
+﻿// plik: MainWindow.xaml.cs
+// opis: obsluga zdarzen w glownym oknie
+// etap: 3
+
+using System.Collections.ObjectModel;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using SerwisRowerowy.Models;
+using SerwisRowerowy.Services;
 
 namespace SerwisRowerowy
 {
     public partial class MainWindow : Window
     {
-        private int nr = 1;
+        int nr = 1;
+        ObservableCollection<Zlecenie> zlecenia = new ObservableCollection<Zlecenie>();
 
         public MainWindow()
         {
             InitializeComponent();
+            dgZlecenia.ItemsSource = zlecenia;
         }
 
         private void btnPrzyjmij_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtKlient.Text) || string.IsNullOrWhiteSpace(txtRower.Text))
+            if (!Walidator.CzyPoprawnyKlient(txtKlient.Text))
             {
-                MessageBox.Show("Podaj klienta i rower!", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Podaj poprawne dane klienta (min. 3 znaki).", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            lstZlecenia.Items.Add($"#{nr} | {txtKlient.Text} ({txtTelefon.Text}) - {txtRower.Text}: {txtOpis.Text}");
+            if (!Walidator.CzyPoprawnyTelefon(txtTelefon.Text))
+            {
+                MessageBox.Show("Podaj poprawny numer telefonu (9 cyfr).", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtRower.Text))
+            {
+                MessageBox.Show("Podaj rower.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            Zlecenie noweZlecenie = new Zlecenie
+            {
+                Numer = nr,
+                Klient = txtKlient.Text.Trim(),
+                Telefon = txtTelefon.Text.Trim(),
+                Rower = txtRower.Text.Trim(),
+                Opis = txtOpis.Text.Trim(),
+                DataPrzyjecia = DateTime.Now
+            };
+
+            zlecenia.Add(noweZlecenie);
 
             txtKlient.Clear();
             txtTelefon.Clear();
@@ -37,6 +59,22 @@ namespace SerwisRowerowy
 
             MessageBox.Show($"Przyjęto zlecenie nr {nr}");
             nr++;
+        }
+
+        private void btnUsun_Click(object sender, RoutedEventArgs e)
+        {
+            if (dgZlecenia.SelectedItem is not Zlecenie wybraneZlecenie)
+            {
+                MessageBox.Show("Zaznacz zlecenie do usunięcia.", "Informacja", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            MessageBoxResult wynik = MessageBox.Show($"Czy na pewno usunąć zlecenie nr {wybraneZlecenie.Numer}?", "Potwierdzenie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (wynik == MessageBoxResult.Yes)
+            {
+                zlecenia.Remove(wybraneZlecenie);
+            }
         }
     }
 }
