@@ -1,11 +1,11 @@
-﻿// plik: MainWindow.xaml.cs
-// opis: obsluga zdarzen w glownym oknie
-// etap: 3
-
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows;
 using SerwisRowerowy.Models;
 using SerwisRowerowy.Services;
+// plik: MainWindow.xaml.cs
+// opis: obsluga zdarzen w glownym oknie i aktualizacja statusow
+// etap: 4
 
 namespace SerwisRowerowy
 {
@@ -18,6 +18,8 @@ namespace SerwisRowerowy
         {
             InitializeComponent();
             dgZlecenia.ItemsSource = zlecenia;
+            cmbStatus.ItemsSource = Enum.GetValues(typeof(StatusZlecenia));
+            AktualizujPodsumowanie();
         }
 
         private void btnPrzyjmij_Click(object sender, RoutedEventArgs e)
@@ -47,10 +49,13 @@ namespace SerwisRowerowy
                 Telefon = txtTelefon.Text.Trim(),
                 Rower = txtRower.Text.Trim(),
                 Opis = txtOpis.Text.Trim(),
-                DataPrzyjecia = DateTime.Now
+                DataPrzyjecia = DateTime.Now,
+                Status = StatusZlecenia.Przyjete
             };
 
+            noweZlecenie.PropertyChanged += Zlecenie_PropertyChanged;
             zlecenia.Add(noweZlecenie);
+            AktualizujPodsumowanie();
 
             txtKlient.Clear();
             txtTelefon.Clear();
@@ -73,8 +78,32 @@ namespace SerwisRowerowy
 
             if (wynik == MessageBoxResult.Yes)
             {
+                wybraneZlecenie.PropertyChanged -= Zlecenie_PropertyChanged;
                 zlecenia.Remove(wybraneZlecenie);
+                AktualizujPodsumowanie();
             }
+        }
+
+        private void Zlecenie_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(Zlecenie.Status))
+            {
+                AktualizujPodsumowanie();
+            }
+        }
+
+        private void AktualizujPodsumowanie()
+        {
+            int nieodebrane = 0;
+            foreach (Zlecenie z in zlecenia)
+            {
+                if (z.Status != StatusZlecenia.Odebrane)
+                {
+                    nieodebrane++;
+                }
+            }
+
+            lblPodsumowanie.Content = $"Nieodebrane zlecenia: {nieodebrane}";
         }
     }
 }

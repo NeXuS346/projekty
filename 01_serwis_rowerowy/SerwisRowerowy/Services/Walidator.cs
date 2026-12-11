@@ -4,7 +4,7 @@ using System.Text;
 
 // plik: Services/Walidator.cs
 // opis: sprawdzanie danych z formularza przyjęcia
-// etap: 3
+// etap: 4
 
 namespace SerwisRowerowy.Services
 {
