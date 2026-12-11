@@ -72,14 +72,29 @@ export class Lek {
     lewaStrona.appendChild(tekstSpan);
     lewaStrona.appendChild(plakietka);
 
+    const przyciski = document.createElement("div");
+    przyciski.className = "d-flex gap-1";
+
+    const dawkaBtn = document.createElement("button");
+    dawkaBtn.type = "button";
+    dawkaBtn.className = "btn btn-sm btn-outline-secondary dawka-btn";
+    dawkaBtn.dataset.id = String(this.id);
+    dawkaBtn.textContent = "Weź dawkę";
+    if (this.ilosc <= 0) {
+      dawkaBtn.disabled = true;
+    }
+
     const usunBtn = document.createElement("button");
     usunBtn.type = "button";
     usunBtn.className = "btn btn-sm btn-outline-danger usun-btn";
     usunBtn.dataset.id = String(this.id);
     usunBtn.textContent = "Usuń";
 
+    przyciski.appendChild(dawkaBtn);
+    przyciski.appendChild(usunBtn);
+
     div.appendChild(lewaStrona);
-    div.appendChild(usunBtn);
+    div.appendChild(przyciski);
 
     return div;
   }

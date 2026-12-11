@@ -1,9 +1,8 @@
 /**
  * plik: services/walidacja.ts
- * opis: walidacja danych w formularzu  
+ * opis: walidacja danych w formularzu
  * etap: 3
  */
-
 /**
  * sprawdzanie, czy nazwa jest poprawna, to samo z iloscia, data waznosci i ewentualnie zwroci komunikat o bledzie lub null
  */

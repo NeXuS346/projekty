@@ -1,13 +1,13 @@
 /**
- * plik: main.ts
- * opis: glowny plik aplikacji, obsluga formularza..
- * etap: 3
- * tutaj sa funkcjonalnosci aplikacji np
- * sprawdzanie danych z formularza, dodawanie leku do listy, usuwanie leku z listy
- * pokazywanie komunikatow o bledach, oznaczenie waznosci lekow
- * usuwnaie pozycji
+ * Plik: main.ts
+ * Opis: start aplikacji, obsluga formularza, filtra i listy lekow
+ * Etap: 4
+ * Zakres:
+ * - sprawdzanie danych z formularza i dodawanie nowych lekow przez klase apteczka
+ * - filtrowanie listy lekow i pokazywanie podsumowania wszystkich oraz przeterminowanych pozycji
+ * - odejmowanie dawki po kliknieciu przycisku oraz usuwanie lekow z listy
  */
-import { Lek } from "./models/Lek.js";
+import { Apteczka } from "./services/Apteczka.js";
 import { walidujLek } from "./services/walidacja.js";
 const nazwaInput = document.getElementById("nazwaInput");
 const iloscInput = document.getElementById("iloscInput");
@@ -15,13 +15,19 @@ const dataInput = document.getElementById("dataInput");
 const dodajButton = document.getElementById("dodajButton");
 const listaLekow = document.getElementById("listaLekow");
 const komunikat = document.getElementById("komunikat");
-let leki = [];
-let nastepneId = 1;
-function odswiezListe() {
+const filtrSelect = document.getElementById("filtrSelect");
+const podsumowanie = document.getElementById("podsumowanie");
+const apteczka = new Apteczka();
+function odswiezWidok() {
+    const dzis = new Date();
+    const przefiltrowane = apteczka.getFiltered(filtrSelect.value, dzis);
     listaLekow.innerHTML = "";
-    for (const lek of leki) {
+    for (const lek of przefiltrowane) {
         listaLekow.appendChild(lek.render());
     }
+    const wszystkie = apteczka.getFiltered("wszystkie", dzis);
+    const przeterminowane = apteczka.getFiltered("przeterminowane", dzis);
+    podsumowanie.textContent = `Wszystkie leki: ${wszystkie.length} | Przeterminowane: ${przeterminowane.length}`;
 }
 dodajButton.addEventListener("click", () => {
     const blad = walidujLek(nazwaInput.value, iloscInput.value, dataInput.value);
@@ -32,19 +38,27 @@ dodajButton.addEventListener("click", () => {
     }
     komunikat.textContent = "";
     komunikat.classList.add("d-none");
-    const lek = new Lek(nastepneId++, nazwaInput.value.trim(), Number(iloscInput.value), dataInput.value);
-    leki.push(lek);
-    odswiezListe();
+    apteczka.dodaj(nazwaInput.value.trim(), Number(iloscInput.value), dataInput.value);
+    odswiezWidok();
     nazwaInput.value = "";
     iloscInput.value = "";
     dataInput.value = "";
 });
+filtrSelect.addEventListener("change", () => {
+    odswiezWidok();
+});
 listaLekow.addEventListener("click", (event) => {
     const cel = event.target;
-    if (!cel.classList.contains("usun-btn")) {
+    if (cel.classList.contains("dawka-btn")) {
+        const id = Number(cel.dataset.id);
+        apteczka.przyjmijDawke(id);
+        odswiezWidok();
         return;
     }
-    const idDoUsuniecia = Number(cel.dataset.id);
-    leki = leki.filter((lek) => lek.id !== idDoUsuniecia);
-    odswiezListe();
+    if (cel.classList.contains("usun-btn")) {
+        const id = Number(cel.dataset.id);
+        apteczka.usun(id);
+        odswiezWidok();
+    }
 });
+odswiezWidok();
